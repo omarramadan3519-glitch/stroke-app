@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StrokeAI – Stroke Risk Prediction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#5aa2ff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M32 8c-5-4-13-1-14 6-6 1-9 8-5 13-3 5 0 11 6 12 1 6 8 8 13 4 5 4 12 2 13-4 6-1 9-7 6-12 4-5 1-12-5-13-1-7-9-10-14-6z"/>
+        <path d="M32 8v48M32 22c-5 0-8 3-8 7M32 36c5 0 8-3 8-7"/>
+      </svg>
+      <h1>StrokeAI</h1>
+      <p>Predict • Prevent • Live Healthier</p>
+    </div>
+    <div class="side-note">Your Health<br>Our Priority<small>Team 6 · ANN course project</small></div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h2>Stroke Risk Prediction</h2>
+      <p>An AI-powered tool to assess your risk of stroke using a neural network trained on 5,110 patient records.</p>
+      <svg class="pulse" viewBox="0 0 600 60" fill="none" stroke="#7db4ff" stroke-width="2" aria-hidden="true">
+        <path d="M0 30h180l15-26 20 50 18-40 12 16h120l15-24 20 46 16-36 10 14h174"/>
+      </svg>
+    </header>
+
+    <div class="content">
+      <!-- HOME -->
+      <section class="view" id="view-home">
+        <div class="grid-top">
+          <div class="card">
+            <h3>Enter your information</h3>
+            <div class="form" id="form">
+              <div class="field"><label for="age">Age</label><input id="age" type="number" min="0" max="120" step="1" value="65"></div>
+              <div class="field"><label for="gender">Gender</label>
+                <select id="gender"><option>Male</option><option>Female</option></select></div>
+              <div class="field"><label for="hypertension">Hypertension</label>
+                <select id="hypertension"><option value="1">Yes</option><option value="0">No</option></select></div>
+
+              <div class="field"><label for="heart_disease">Heart disease</label>
+                <select id="heart_disease"><option value="0">No</option><option value="1">Yes</option></select></div>
+              <div class="field"><label for="avg_glucose_level">Average glucose level (mg/dL)</label>
+                <input id="avg_glucose_level" type="number" min="40" max="400" step="0.1" value="110"></div>
+              <div class="field"><label for="bmi">BMI</label>
+                <input id="bmi" type="number" min="10" max="80" step="0.1" value="28.5"></div>
+
+              <div class="field"><label for="smoking_status">Smoking status</label>
+                <select id="smoking_status">
+                  <option value="formerly smoked">Former smoker</option><option value="never smoked">Never smoked</option>
+                  <option value="smokes">Smokes</option><option value="Unknown">Unknown</option></select></div>
+              <div class="field"><label for="work_type">Work type</label>
+                <select id="work_type">
+                  <option value="Private">Private</option><option value="Self-employed">Self-employed</option>
+                  <option value="Govt_job">Government job</option><option value="children">Child</option>
+                  <option value="Never_worked">Never worked</option></select></div>
+              <div class="field"><label for="Residence_type">Residence type</label>
+                <select id="Residence_type"><option>Urban</option><option>Rural</option></select></div>
+
+              <div class="field"><label for="ever_married">Ever married</label>
+                <select id="ever_married"><option>Yes</option><option>No</option></select></div>
+
+              <button class="btn" id="predict" type="button">Predict risk</button>
+            </div>
+            <div class="error" id="error" role="alert"></div>
+          </div>
+
+          <div class="card" aria-live="polite">
+            <div class="result-head">Prediction result</div>
+            <div class="result-body">
+              <div>
+                <div style="font-weight:700;font-size:20px;margin-bottom:10px">Stroke risk</div>
+                <span class="badge" id="badge">—</span>
+                <div class="prob">Probability: <b id="prob">—</b></div>
+              </div>
+              <svg class="gauge" id="gauge" viewBox="0 0 200 120" role="img" aria-label="Risk gauge"></svg>
+            </div>
+            <div class="advice" id="advice">Fill in the form and press “Predict risk”.</div>
+            <div class="disclaimer">Educational project. This is not a medical diagnosis; talk to a doctor about your health.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
